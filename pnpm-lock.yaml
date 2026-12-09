@@ -40,8 +40,8 @@ catalogs:
       specifier: 1.0.6
       version: 1.0.6
     '@stephansama/auto-readme':
-      specifier: 0.8.0
-      version: 0.8.0
+      specifier: 0.8.1
+      version: 0.8.1
     '@stephansama/eslint-config':
       specifier: 0.2.3
       version: 0.2.3
@@ -167,7 +167,7 @@ importers:
         version: 1.0.6(typescript@5.8.3)
       '@stephansama/auto-readme':
         specifier: 'catalog:'
-        version: 0.8.0(prettier@3.6.2)(typescript@5.8.3)
+        version: 0.8.1(prettier@3.6.2)(typescript@5.8.3)
       '@stephansama/eslint-config':
         specifier: 'catalog:'
         version: 0.2.3(@eslint/markdown@7.1.0)(@types/estree@1.0.8)(@typescript-eslint/rule-tester@8.59.2(eslint@10.3.0(jiti@2.6.1))(typescript@5.8.3))(@typescript-eslint/typescript-estree@8.59.2(typescript@5.8.3))(@typescript-eslint/utils@8.59.2(eslint@10.3.0(jiti@2.6.1))(typescript@5.8.3))(@vitest/eslint-plugin@1.6.16(@typescript-eslint/eslint-plugin@8.55.0(@typescript-eslint/parser@8.55.0(eslint@10.3.0(jiti@2.6.1))(typescript@5.8.3))(eslint@10.3.0(jiti@2.6.1))(typescript@5.8.3))(eslint@10.3.0(jiti@2.6.1))(typescript@5.8.3)(vitest@3.2.4))(eslint@10.3.0(jiti@2.6.1))(prettier@3.6.2)(typescript@5.8.3)
@@ -2349,8 +2349,8 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@stephansama/auto-readme@0.8.0':
-    resolution: {integrity: sha512-ipEkG77ohzryVmondIeaNEErUuiGf8tMsTizSV+BOI7nADQl+kprSw3Hh5vogVlnCcziUmdix/vIVz2y7d+v4A==}
+  '@stephansama/auto-readme@0.8.1':
+    resolution: {integrity: sha512-hp6IG7JO6Y2zeyMewhQuh//aH/fFU16NDl3bJp8PxaJhyboGL6ZvGYCtsQpjjzBfGSebNnqbcd7OBnXIJpX9lg==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -8460,7 +8460,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@stephansama/auto-readme@0.8.0(prettier@3.6.2)(typescript@5.8.3)':
+  '@stephansama/auto-readme@0.8.1(prettier@3.6.2)(typescript@5.8.3)':
     dependencies:
       '@manypkg/find-root': 3.1.0
       '@manypkg/get-packages': 3.1.0
@@ -10509,6 +10509,10 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.4
 
+  fdir@6.5.0(picomatch@4.0.7):
+    optionalDependencies:
+      picomatch: 4.0.7
+
   fflate@0.8.2: {}
 
   figures@3.2.0:
@@ -12145,7 +12149,7 @@ snapshots:
 
   pnpm-workspace-yaml@1.5.0:
     dependencies:
-      yaml: 2.8.4
+      yaml: 2.9.0
 
   possible-typed-array-names@1.1.0: {}
 
@@ -12386,7 +12390,7 @@ snapshots:
       dts-resolver: 2.1.3
       get-tsconfig: 4.14.0
       obug: 2.1.1
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       rolldown: 1.0.0-rc.17
     optionalDependencies:
       typescript: 5.8.3
@@ -12855,8 +12859,8 @@ snapshots:
 
   tinyglobby@0.2.16:
     dependencies:
-      fdir: 6.5.0(picomatch@4.0.4)
-      picomatch: 4.0.4
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
 
   tinygradient@1.1.5:
     dependencies:
@@ -12910,7 +12914,7 @@ snapshots:
 
   ts-declaration-location@1.0.7(typescript@5.8.3):
     dependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       typescript: 5.8.3
 
   ts-node@10.9.2(@types/node@24.1.0)(typescript@5.8.3):
@@ -13310,8 +13314,8 @@ snapshots:
   vite@7.0.6(@types/node@24.1.0)(jiti@2.6.1)(tsx@4.21.0)(yaml@2.9.0):
     dependencies:
       esbuild: 0.25.8
-      fdir: 6.5.0(picomatch@4.0.3)
-      picomatch: 4.0.3
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
       postcss: 8.5.6
       rollup: 4.45.1
       tinyglobby: 0.2.16
