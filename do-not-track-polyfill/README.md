@@ -57,11 +57,11 @@ You can also customize which flags are set (see below).
 
 <!-- ACTION start -->
 
-### 🧰 actions
+### 🧰 Inputs
 
-| 🏷️ Name    | Required   | ⚙️ Default | 📝 Description                          |
-| ---------- | ---------- | ---------- | --------------------------------------- |
-| additional | additional | additional | Additional telemetry providers to block |
+| 🏷️ Name    | Required | ⚙️ Default | 📝 Description                          |
+| ---------- | -------- | ---------- | --------------------------------------- |
+| additional | no       |            | Additional telemetry providers to block |
 
 <!-- ACTION end -->
 

@@ -6,7 +6,7 @@
 
 <!-- BADGE end -->
 
-> \[!CAUTION]
+> [!CAUTION]
 > This action is deprecated please use the cli [`@stephansama/auto-readme`](https://github.com/stephansama/packages/tree/main/core/auto-readme) instead as it is more feature-filled
 
 This GitHub Action automatically generates a Markdown table of your action's inputs and adds it to your `README.md`. It's a simple way to keep your documentation in sync with your `action.yml` file.
@@ -83,19 +83,19 @@ permissions:
 
 <!-- ACTION start -->
 
-### 🧰 actions
+### 🧰 Inputs
 
-| 🏷️ Name            | Required           | ⚙️ Default                                   | 📝 Description                                                                                 |
-| ------------------ | ------------------ | -------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| comment_tag_name   | comment_tag_name   | ACTION                                       | Prefix for delimiting block start and end                                                      |
-| commit_message     | commit_message     | Updated readme with the latest action inputs | Commit message used while committing to the repo                                               |
-| committer_username | committer_username | stephansama-bot                              | Username used while committing to the repo                                                     |
-| committer_email    | committer_email    | stephansama-bot@example.com                  | Email id used while committing to the repo                                                     |
-| gh_token           | gh_token           | ${{github.token}}                            | Github token scoped to current repo (need to have an environment variable set if not supplied) |
-| git_provider       | git_provider       | github                                       | Git Provider to base remote urls from. Supported values are 'github' and 'gitlab'.             |
-| heading            | heading            | ⚙️ Inputs                                    | Heading for table                                                                              |
-| heading_level      | heading_level      | 3                                            | Heading level for table                                                                        |
-| skip_commit        | skip_commit        | false                                        | Skips committing the changes to repo                                                           |
-| verbose            | verbose            | false                                        | Whether or not to enable verbose logging for shell scripts                                     |
+| 🏷️ Name            | Required | ⚙️ Default                                     | 📝 Description                                                                                 |
+| ------------------ | -------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| comment_tag_name   | no       | `ACTION`                                       | Prefix for delimiting block start and end                                                      |
+| commit_message     | no       | `Updated readme with the latest action inputs` | Commit message used while committing to the repo                                               |
+| committer_username | no       | `stephansama-bot`                              | Username used while committing to the repo                                                     |
+| committer_email    | no       | `stephansama-bot@example.com`                  | Email id used while committing to the repo                                                     |
+| gh_token           | no       | `${{github.token}}`                            | Github token scoped to current repo (need to have an environment variable set if not supplied) |
+| git_provider       | no       | `github`                                       | Git Provider to base remote urls from. Supported values are 'github' and 'gitlab'.             |
+| heading            | no       | `⚙️ Inputs`                                    | Heading for table                                                                              |
+| heading_level      | no       | `3`                                            | Heading level for table                                                                        |
+| skip_commit        | no       | `false`                                        | Skips committing the changes to repo                                                           |
+| verbose            | no       | `false`                                        | Whether or not to enable verbose logging for shell scripts                                     |
 
 <!-- ACTION end -->

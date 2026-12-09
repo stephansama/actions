@@ -60,14 +60,14 @@ jobs:
 
 <!-- ACTION start -->
 
-### 🧰 actions
+### 🧰 Inputs
 
-| 🏷️ Name             | Required            | ⚙️ Default                             | 📝 Description                             |
-| ------------------- | ------------------- | -------------------------------------- | ------------------------------------------ | ------------- | ------------------------------------------------------------------------------- |
-| environments        | true                | environments                           | Environments to deploy                     |
-| invalidate_previous | invalidate_previous | false                                  | Invalidate previous deploys                |
-| ref                 | ref                 | ${{ github.event.pull_request.head.sha |                                            | github.sha }} | Commit ref to reference for deploys (automatically uses Github CI environments) |
-| token               | true                | ${{github.token}}                      | GitHub token used to create octokit client |
+| 🏷️ Name             | Required | ⚙️ Default                                                  | 📝 Description                                                                  |
+| ------------------- | -------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| environments        | yes      |                                                             | Environments to deploy                                                          |
+| invalidate_previous | no       | `false`                                                     | Invalidate previous deploys                                                     |
+| ref                 | no       | `${{ github.event.pull_request.head.sha \|\| github.sha }}` | Commit ref to reference for deploys (automatically uses Github CI environments) |
+| token               | yes      | `${{github.token}}`                                         | GitHub token used to create octokit client                                      |
 
 <!-- ACTION end -->
 

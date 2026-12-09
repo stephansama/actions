@@ -1,6 +1,9 @@
 # 🔁 update-git-submodules
 
 <!-- BADGE start -->
+
+[![zod](https://img.shields.io/badge/zod-3.25.76-408AFF.svg?logo=zod&logoColor=ffffff&labelColor=408AFF)](https://npmx.dev/package/zod)
+
 <!-- BADGE end -->
 
 [![🧪 Test update-git-submodules](https://github.com/stephansama/actions/actions/workflows/test-update-git-submodules.yml/badge.svg)](https://github.com/stephansama/actions/actions/workflows/test-update-git-submodules.yml)
@@ -85,6 +88,25 @@ Or skip `submodules: recursive` on checkout and let this action handle cloning w
 ---
 
 <!-- ACTION start -->
+
+### 🧰 Inputs
+
+| 🏷️ Name        | Required | ⚙️ Default            | 📝 Description                                                                                                                                                                                                                                                                                                                  |
+| -------------- | -------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| gitmodulesPath | no       | `.gitmodules`         | Path to the .gitmodules file                                                                                                                                                                                                                                                                                                    |
+| init           | no       | `false`               | When "true", run `git submodule sync --recursive` and `git submodule update --init --force --recursive` using the configured token before reading submodule state. Use this so the caller can omit `submodules: recursive` on `actions/checkout` and let one PAT cover both cloning and updating cross-repo private submodules. |
+| strategy       | no       | `commit`              | Update strategy — "commit" or "tag"                                                                                                                                                                                                                                                                                             |
+| submodules     | no       | ``                    | Newline-delimited list of submodules to update (default — all)                                                                                                                                                                                                                                                                  |
+| token          | no       | `${{ github.token }}` | GitHub token used to authenticate submodule git operations. Defaults to the workflow's GITHUB_TOKEN; override with a PAT for submodules in other private repos.                                                                                                                                                                 |
+
+### 📤 Outputs
+
+| 🏷️ Name | 📝 Description                                    |
+| ------- | ------------------------------------------------- |
+| json    | JSON array of all updated submodules              |
+| matrix  | Matrix-strategy-shaped object for downstream jobs |
+| prBody  | Markdown table summarizing updates                |
+
 <!-- ACTION end -->
 
 ## 📤 Outputs

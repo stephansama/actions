@@ -37,6 +37,7 @@ from managing deployments to ensuring privacy-focused telemetry.
 | [generate-md-action-inputs](generate-md-action-inputs/README.md) |                |
 | [multi-deployments](multi-deployments/README.md)                 |                |
 | [todo-to-pr-comment-issue](todo-to-pr-comment-issue/README.md)   |                |
+| [update-git-submodules](update-git-submodules/README.md)         |                |
 
 <!-- WORKSPACE end -->
 
