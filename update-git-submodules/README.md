@@ -109,17 +109,9 @@ Or skip `submodules: recursive` on checkout and let this action handle cloning w
 
 <!-- ACTION end -->
 
-## 📤 Outputs
+## 📤 Dynamic per-submodule outputs
 
-### Static outputs
-
-| Name     | Description                                                   |
-| -------- | ------------------------------------------------------------- |
-| `json`   | JSON array of every update record                             |
-| `matrix` | `{ "include": [...] }` — drop directly into `strategy.matrix` |
-| `prBody` | Markdown table summarizing all updates                        |
-
-### Dynamic per-submodule outputs
+The `matrix` output has the shape `{ "include": [...] }`, so it can go straight into `strategy.matrix`.
 
 For each updated submodule, the action emits **two sets** of identically-named keys — one prefixed by the submodule's `name` and one prefixed by its `path` — so you can address it either way:
 
