@@ -3,7 +3,7 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
-			"outputs": ["dist", ".vitepress/dist"]
+			"outputs": ["dist"]
 		},
 		"dev": { "persistent": true, "cache": false }
 	}
