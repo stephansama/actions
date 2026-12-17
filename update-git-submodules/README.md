@@ -101,11 +101,11 @@ Or skip `submodules: recursive` on checkout and let this action handle cloning w
 
 ### 📤 Outputs
 
-| 🏷️ Name | 📝 Description                                    |
-| ------- | ------------------------------------------------- |
-| json    | JSON array of all updated submodules              |
-| matrix  | Matrix-strategy-shaped object for downstream jobs |
-| prBody  | Markdown table summarizing updates                |
+| 🏷️ Name | 📝 Description                                                                             |
+| ------- | ------------------------------------------------------------------------------------------ |
+| json    | JSON array of all updated submodules                                                       |
+| matrix  | Matrix-strategy-shaped object for downstream jobs                                          |
+| prBody  | Markdown table summarizing updated submodules (submodules that did not change are omitted) |
 
 <!-- ACTION end -->
 
