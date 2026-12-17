@@ -61,13 +61,14 @@ export function buildPrBody(
 	records: UpdatedSubmodule[],
 	strategy: Strategy,
 ): string {
-	if (records.length === 0) return "";
+	const updated = records.filter((r) => r.updated);
+	if (updated.length === 0) return "";
 	const header =
 		strategy === "tag"
 			? ["Submodule", "Previous Tag", "Latest Tag"]
 			: ["Submodule", "Previous Commit", "Latest Commit"];
 
-	const rows = records.map((r) => {
+	const rows = updated.map((r) => {
 		const name = r.remoteName
 			? `[${r.name}](https://github.com/${r.remoteName})`
 			: r.name;

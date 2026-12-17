@@ -33,7 +33,7 @@ outputs:
   matrix:
     description: Matrix-strategy-shaped object for downstream jobs
   prBody:
-    description: Markdown table summarizing updates
+    description: Markdown table summarizing updated submodules (submodules that did not change are omitted)
 runs:
   using: node20
   main: ./dist/index.mjs

@@ -242,9 +242,9 @@ describe("assertSubmodulesInitialized", () => {
 			stdout: "",
 		});
 		const { assertSubmodulesInitialized } = await import("./index.js");
-		await expect(
-			assertSubmodulesInitialized(["vendor/a"]),
-		).rejects.toThrow(/Failed to inspect submodule status.*vendor\/a.*not a git repository/s);
+		await expect(assertSubmodulesInitialized(["vendor/a"])).rejects.toThrow(
+			/Failed to inspect submodule status.*vendor\/a.*not a git repository/s,
+		);
 	});
 
 	it("error message tells the caller how to fix it (init: true or submodules: recursive)", async () => {
@@ -252,9 +252,9 @@ describe("assertSubmodulesInitialized", () => {
 			okExec("-abc1234567890abcdef1234567890abcdef12345 vendor/a"),
 		);
 		const { assertSubmodulesInitialized } = await import("./index.js");
-		await expect(
-			assertSubmodulesInitialized(["vendor/a"]),
-		).rejects.toThrow(/init: true|submodules: recursive/);
+		await expect(assertSubmodulesInitialized(["vendor/a"])).rejects.toThrow(
+			/init: true|submodules: recursive/,
+		);
 	});
 });
 
@@ -755,6 +755,37 @@ describe("buildPrBody", () => {
 		);
 		expect(md).toContain("v1.0.0 → v2.0.0");
 		expect(md).not.toContain("compare/");
+	});
+
+	it("omits submodules that were not updated", async () => {
+		const { buildPrBody } = await import("./index.js");
+		const md = buildPrBody(
+			[
+				{ ...base, latestTag: undefined },
+				{
+					...base,
+					latestCommitSha: base.previousCommitSha,
+					latestShortCommitSha: base.previousShortCommitSha,
+					latestTag: undefined,
+					name: "stale",
+					path: "vendor/stale",
+					remoteName: "owner/stale",
+					updated: false,
+				},
+			],
+			"commit",
+		);
+		expect(md).toContain("[icons](https://github.com/owner/icons)");
+		expect(md).not.toContain("stale");
+	});
+
+	it("returns an empty string when no submodules were updated", async () => {
+		const { buildPrBody } = await import("./index.js");
+		const md = buildPrBody(
+			[{ ...base, latestTag: undefined, updated: false }],
+			"commit",
+		);
+		expect(md).toBe("");
 	});
 });
 
@@ -1330,7 +1361,9 @@ describe("run", () => {
 					arguments_[1] === "status"
 				) {
 					return Promise.resolve(
-						okExec("-abc1234567890abcdef1234567890abcdef12345 vendor/icons"),
+						okExec(
+							"-abc1234567890abcdef1234567890abcdef12345 vendor/icons",
+						),
 					);
 				}
 				return Promise.resolve(okExec(""));
@@ -1341,7 +1374,9 @@ describe("run", () => {
 		await run();
 
 		expect(mocks.setFailed).toHaveBeenCalledWith(
-			expect.stringContaining("Submodule path(s) not initialized: vendor/icons"),
+			expect.stringContaining(
+				"Submodule path(s) not initialized: vendor/icons",
+			),
 		);
 		// rev-parse must not run — we bailed before any enrichment that could
 		// silently walk up to the parent repo.

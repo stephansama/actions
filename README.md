@@ -32,7 +32,6 @@ from managing deployments to ensuring privacy-focused telemetry.
 
 | 🏷️ Name                                                          | 📝 Description |
 | ---------------------------------------------------------------- | -------------- |
-| [www](.config/www/README.md)                                     |                |
 | [do-not-track-polyfill](do-not-track-polyfill/README.md)         |                |
 | [generate-md-action-inputs](generate-md-action-inputs/README.md) |                |
 | [multi-deployments](multi-deployments/README.md)                 |                |
